@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title th:text="${pageTitle}">Orders App</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a th:href="@{/users/}">Home</a></li>
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/users/register}">Register</a>
+            </li>
+
+            <li sec:authorize="isAnonymous()">
+                <a th:href="@{/users/loginForm}">Login</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <span>Welcome, <span sec:authentication="name"></span></span>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit">Logout</button>
+                </form>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/orders}">Orders</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/orders/create}">Create Order</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a th:href="@{/orders/showSearchForm}">Search Orders</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div layout:fragment="content">
+        <!-- Content will be inserted here -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${pageTitle}">Error</title>
+</head>
+<body>
+    <h1 th:text="${pageTitle}">Error</h1>
+    <p th:text="${errorMessage}">An error occurred.</p>
+    <a th:href="@{/orders}">Back to Orders</a>
+</body>
+</html>
